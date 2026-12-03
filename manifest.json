@@ -1,0 +1,16 @@
+{
+  "name": "LogicLock Pro",
+  "short_name": "LogicLock Pro",
+  "description": "Explainable Password Security Verification System Using Propositional Logic and Resolution",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080D1A",
+  "theme_color": "#00D4FF",
+  "icons": [
+    {
+      "src": "./assets/icons/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+/* ==========================================================================
+   LogicLock Pro — Responsive Breakpoints (Tablet, Laptop, Desktop)
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .view-container {
+    padding: 24px 24px 48px;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .edu-topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.35fr 1fr;
+  }
+
+  .analyzer-split {
+    grid-template-columns: 1.25fr 0.95fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    flex-direction: row;
+  }
+
+  .mobile-header,
+  .sidebar-backdrop,
+  .sidebar-close {
+    display: none !important;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transform: translateX(0);
+    flex-shrink: 0;
+  }
+
+  .topbar-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: var(--topbar-height);
+    padding: 0 28px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(8, 13, 26, 0.78);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .view-container {
+    padding: 28px 28px 56px;
+  }
+
+  .page-title {
+    font-size: 1.85rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
