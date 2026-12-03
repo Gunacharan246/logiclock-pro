@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080D1A" />
+  <meta name="description" content="LogicLock Pro — Explainable Password Security Verification System Using Propositional Logic and Resolution." />
+  <title>LogicLock Pro — Explainable Password Security Verification</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Top Header -->
+    <header class="mobile-header">
+      <div class="brand-lockup">
+        <img src="./assets/icons/logo.svg" alt="LogicLock Pro Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Logic<span>Lock</span> Pro</span>
+          <span class="brand-sub">Formal Logic Verifier</span>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false">
+        <span data-icon="menu"></span>
+      </button>
+    </header>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <img src="./assets/icons/logo.svg" alt="LogicLock Pro Logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-title">Logic<span>Lock</span> Pro</span>
+            <span class="brand-sub">Propositional Proof Engine</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn sidebar-close" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div class="nav-section-label">Verification Modules</div>
+      <ul class="nav-list">
+        <li><button type="button" class="nav-item-btn active" data-nav-target="dashboard"><span data-icon="layoutDashboard"></span> Dashboard</button></li>
+        <li><button type="button" class="nav-item-btn" data-nav-target="analyzer"><span data-icon="keyRound"></span> Password Analyzer</button></li>
+        <li><button type="button" class="nav-item-btn" data-nav-target="logic"><span data-icon="cpu"></span> Logic Engine</button></li>
+        <li><button type="button" class="nav-item-btn" data-nav-target="resolution"><span data-icon="gitBranch"></span> Resolution Proof</button></li>
+      </ul>
+
+      <div class="nav-section-label">Interactive &amp; Learning</div>
+      <ul class="nav-list">
+        <li><button type="button" class="nav-item-btn" data-nav-target="playground"><span data-icon="sliders"></span> Logic Playground</button></li>
+        <li><button type="button" class="nav-item-btn" data-nav-target="comparison"><span data-icon="scale"></span> Password Comparison</button></li>
+        <li><button type="button" class="nav-item-btn" data-nav-target="education"><span data-icon="bookOpen"></span> Educational Center</button></li>
+        <li><button type="button" class="nav-item-btn" data-nav-target="about"><span data-icon="info"></span> About Project</button></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="privacy-pill">
+          <span data-icon="shieldCheck"></span>
+          <span><strong>100% Local Execution:</strong> Passwords never leave browser RAM. Zero storage, zero logging, zero network requests.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <div class="topbar-desktop">
+        <div class="flex-row">
+          <span class="badge badge-cyan">Client-Side Formal Verification</span>
+          <h2 id="desktop-section-title" style="font-size:1.05rem;font-weight:600;">Security Overview Dashboard</h2>
+        </div>
+        <div class="flex-row">
+          <span class="badge badge-success"><span data-icon="lock"></span> Zero Data Transmission</span>
+          <button type="button" class="btn btn-primary btn-sm" data-nav-target="analyzer">Analyze Password</button>
+        </div>
+      </div>
+
+      <div class="view-container">
+        <!-- ================================================================
+             1. DASHBOARD
+             ================================================================ -->
+        <section id="section-dashboard" class="page-section active">
+          <div class="hero-banner mb-16">
+            <div class="hero-grid">
+              <div>
+                <span class="page-eyebrow">Explainable Security Verification</span>
+                <h1 class="page-title" style="margin-top:6px;">LogicLock Pro</h1>
+                <p class="page-subtitle" style="margin-top:8px;">
+                  An academic cybersecurity platform that verifies password compliance using
+                  <strong>Propositional Logic</strong> and <strong>Automated Resolution Refutation</strong> —
+                  explaining <em>why</em> a password passes or fails with formal mathematical proofs rather than opaque black-box scores.
+                </p>
+                <div class="flex-row mt-16">
+                  <button type="button" class="btn btn-primary" data-nav-target="analyzer">
+                    <span data-icon="keyRound"></span> Launch Password Analyzer
+                  </button>
+                  <button type="button" class="btn btn-secondary" data-nav-target="resolution">
+                    <span data-icon="gitBranch"></span> Inspect Resolution Proofs
+                  </button>
+                </div>
+              </div>
+              <div class="hero-formula-box">
+                <div class="formula-label">Formal Security Policy Axiom</div>
+                <div class="formula-code">SECURE ↔ (L ∧ U ∧ D ∧ N ∧ S ∧ ¬P ∧ ¬R)</div>
+                <p class="card-subtitle mt-12" style="font-size:0.8rem;">
+                  Evaluated dynamically in CNF via resolution refutation (<span class="mono">KB ∧ ¬SECURE ⊢ □</span>).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-4 mb-16">
+            <div class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Total Security Conditions</span>
+                <span class="stat-icon"><span data-icon="shield"></span></span>
+              </div>
+              <div class="stat-value">7 Propositions</div>
+              <div class="stat-meta">L, U, D, N, S (True) &amp; P, R (False)</div>
+            </div>
+
+            <div class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Current Analysis Status</span>
+                <span class="stat-icon violet"><span data-icon="cpu"></span></span>
+              </div>
+              <div class="stat-value" id="dash-analysis-status">Awaiting Input</div>
+              <div class="stat-meta">In-memory local session only</div>
+            </div>
+
+            <div class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Logical Verification</span>
+                <span class="stat-icon success"><span data-icon="shieldCheck"></span></span>
+              </div>
+              <div class="stat-value" id="dash-verify-status">Not Evaluated</div>
+              <div class="stat-meta" id="dash-verify-meta">Run Password Analyzer to evaluate SECURE.</div>
+            </div>
+
+            <div class="card stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Heuristic Complexity Score</span>
+                <span class="stat-icon"><span data-icon="terminal"></span></span>
+              </div>
+              <div class="stat-value" id="dash-score-val">-- / 100</div>
+              <div class="stat-meta" id="dash-score-meta">Transparent additive/penalty metric</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2 mb-16">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span data-icon="shieldCheck"></span> Security Analysis Overview</div>
+                <span class="badge badge-cyan">Live Session State</span>
+              </div>
+              <div class="prop-grid" id="dash-props-overview"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span data-icon="layoutDashboard"></span> Quick Feature Shortcuts</div>
+              </div>
+              <div class="grid grid-2">
+                <button type="button" class="card card-interactive shortcut-card" data-nav-target="analyzer">
+                  <div>
+                    <strong style="display:block;margin-bottom:4px;">Password Analyzer</strong>
+                    <span class="card-subtitle">Real-time character, pattern &amp; repetition diagnostics.</span>
+                  </div>
+                  <span class="shortcut-arrow">Open Analyzer <span data-icon="arrowRight"></span></span>
+                </button>
+                <button type="button" class="card card-interactive shortcut-card" data-nav-target="logic">
+                  <div>
+                    <strong style="display:block;margin-bottom:4px;">Logic Engine</strong>
+                    <span class="card-subtitle">Dynamic truth tables &amp; SVG gate flow diagram.</span>
+                  </div>
+                  <span class="shortcut-arrow">Explore Logic <span data-icon="arrowRight"></span></span>
+                </button>
+                <button type="button" class="card card-interactive shortcut-card" data-nav-target="playground">
+                  <div>
+                    <strong style="display:block;margin-bottom:4px;">Logic Playground</strong>
+                    <span class="card-subtitle">Toggle L–R propositions &amp; watch live proofs.</span>
+                  </div>
+                  <span class="shortcut-arrow">Launch Playground <span data-icon="arrowRight"></span></span>
+                </button>
+                <button type="button" class="card card-interactive shortcut-card" data-nav-target="comparison">
+                  <div>
+                    <strong style="display:block;margin-bottom:4px;">Compare Passwords</strong>
+                    <span class="card-subtitle">Side-by-side proposition &amp; score benchmark.</span>
+                  </div>
+                  <span class="shortcut-arrow">Compare Now <span data-icon="arrowRight"></span></span>
+                </button>
+              </div>
+
+              <div class="callout callout-info mt-16">
+                <span data-icon="info"></span>
+                <div>
+                  <strong>Scope &amp; Honesty Notice:</strong> LogicLock Pro displays zero synthetic user statistics and performs zero external breach-monitoring API calls. All verification runs strictly on your device.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             2. PASSWORD ANALYZER
+             ================================================================ -->
+        <section id="section-analyzer" class="page-section">
+          <div class="page-header">
+            <span class="page-eyebrow">Real-Time Local Inspection</span>
+            <h1 class="page-title">Password Security Analyzer</h1>
+            <p class="page-subtitle">
+              Evaluates length, character diversity, sequential patterns, keyboard walks, dictionary words, and repetition locally in RAM, separating heuristic scoring from formal propositional verification.
+            </p>
+          </div>
+
+          <div class="callout callout-success mb-16">
+            <span data-icon="shieldCheck"></span>
+            <div>
+              <strong>Privacy Statement:</strong> Passwords entered below are never transmitted over the network, never saved to storage or URLs, and never written to console logs. Note: Local verification checks policy structure and common patterns, and cannot guarantee security against every external breach database.
+            </div>
+          </div>
+
+          <div class="card mb-16">
+            <div class="grid analyzer-split" style="align-items:end;">
+              <div class="input-group">
+                <label class="input-label" for="az-password-input">Test Sample Password</label>
+                <div class="input-wrapper">
+                  <input
+                    type="password"
+                    id="az-password-input"
+                    class="text-input has-action"
+                    placeholder="Enter a sample password to verify..."
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button type="button" id="az-toggle-vis" class="input-action-btn" aria-label="Show password">
+                    <span data-icon="eye"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="flex-row">
+                <button type="button" id="az-reset-btn" class="btn btn-danger">
+                  <span data-icon="trash"></span> Reset &amp; Clear
+                </button>
+                <button type="button" id="az-goto-proof" class="btn btn-secondary">
+                  <span data-icon="gitBranch"></span> Generate Resolution Proof
+                </button>
+              </div>
+            </div>
+
+            <div class="flex-row mt-12">
+              <span class="card-subtitle">Safe Demo Presets:</span>
+              <button type="button" class="btn btn-outline btn-sm" data-az-sample="pass123">Weak (pass123)</button>
+              <button type="button" class="btn btn-outline btn-sm" data-az-sample="Aaa111!!!abc">Repeated &amp; Sequential</button>
+              <button type="button" class="btn btn-outline btn-sm" data-az-sample="StrongPass2026">Missing Special</button>
+              <button type="button" class="btn btn-outline btn-sm" data-az-sample="V9#kQ2!mT8$xR4@z">Strong Valid Sample</button>
+            </div>
+          </div>
+
+          <div class="grid analyzer-split mb-16">
+            <div class="card score-panel">
+              <div class="card-header" style="width:100%;">
+                <div class="card-title"><span data-icon="shield"></span> Heuristic Score &amp; Formal Verdict</div>
+                <span class="badge badge-neutral" id="az-formal-badge">SECURE: NOT EVALUATED</span>
+              </div>
+              <div class="gauge-canvas-wrap">
+                <canvas id="az-gauge-canvas" width="190" height="190"></canvas>
+                <div class="gauge-center-text">
+                  <span class="gauge-score-num" id="az-score-num">0</span>
+                  <span class="gauge-score-sub">of 100</span>
+                </div>
+              </div>
+              <span class="badge badge-danger" id="az-class-badge">Awaiting Input</span>
+              <div class="progress-track">
+                <div class="progress-fill" id="az-progress-fill"></div>
+              </div>
+              <div class="callout callout-info" style="text-align:left;width:100%;" id="az-formula-distinction"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span data-icon="cpu"></span> Transparent Score Breakdown</div>
+              </div>
+              <div class="chart-box">
+                <canvas id="az-breakdown-canvas"></canvas>
+              </div>
+              <h4 class="mt-16 mb-12" style="font-size:0.9rem;color:var(--text-secondary);">Character Telemetry</h4>
+              <div class="grid grid-2" id="az-metrics-grid"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span data-icon="check"></span> Propositional Condition Indicators (L–R)</div>
+              </div>
+              <div class="prop-grid" id="az-props-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span data-icon="alertTriangle"></span> Improvement Recommendations</div>
+              </div>
+              <ul class="rec-list" id="az-recommendations"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             3. PROPOSITIONAL LOGIC ENGINE
+             ================================================================ -->
+        <section id="section-logic" class="page-section">
+          <div class="page-header">
+            <span class="page-eyebrow">Formal Boolean Evaluation</span>
+            <h1 class="page-title">Propositional Logic Engine</h1>
+            <p class="page-subtitle">
+              Real AST parser and evaluator supporting <span class="mono">AND, OR, NOT, IMPLIES, BICONDITIONAL</span>. Evaluates the security policy dynamically, explains failed axioms, and generates full <span class="mono">2ⁿ</span> truth tables.
+            </p>
+          </div>
+
+          <div class="card mb-16">
+            <div class="card-header">
+              <div class="card-title"><span data-icon="cpu"></span> Policy Expression &amp; Failure Diagnostics</div>
+              <span class="badge badge-neutral" id="le-policy-status">SECURE = FALSE</span>
+            </div>
+            <div class="hero-formula-box" id="le-expression-box"></div>
+            <div class="mt-12" id="le-failed-box"></div>
+          </div>
+
+          <div class="card mb-16">
+            <div class="card-header">
+              <div class="card-title"><span data-icon="gitBranch"></span> Live Visual Logic Flow Diagram</div>
+              <span class="card-subtitle">Signals update dynamically from active proposition values</span>
+            </div>
+            <div class="diagram-box" id="le-flow-diagram"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span data-icon="terminal"></span> Dynamic Truth Table Generator</div>
+              <div class="flex-row">
+                <button type="button" class="tab-btn active" data-tt-filter="all">All Rows</button>
+                <button type="button" class="tab-btn" data-tt-filter="true">TRUE Rows</button>
+                <button type="button" class="tab-btn" data-tt-filter="false">FALSE Rows</button>
+                <button type="button" class="tab-btn" data-tt-filter="active">Active Row</button>
+              </div>
+            </div>
+
+            <div class="grid analyzer-split mb-16" style="align-items:end;">
+              <div class="input-group">
+                <label class="input-label" for="le-custom-formula">Test Custom Propositional Expression (up to 8 variables)</label>
+                <input
+                  type="text"
+                  id="le-custom-formula"
+                  class="text-input mono"
+                  value="L AND U AND D AND N AND S AND NOT P AND NOT R"
+                />
+              </div>
+              <div class="flex-row">
+                <button type="button" id="le-eval-custom-btn" class="btn btn-primary">Evaluate &amp; Build Table</button>
+                <button type="button" id="le-reset-formula-btn" class="btn btn-outline">Reset Policy</button>
+              </div>
+            </div>
+
+            <div id="le-custom-output" class="mb-12"></div>
+            <div id="le-tt-meta" class="card-subtitle mb-12"></div>
+            <div class="table-wrap" id="le-truth-table-wrap"></div>
+            <div class="flex-row mt-12" style="justify-content:space-between;" id="le-tt-pagination"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             4. RESOLUTION PROOF ENGINE
+             ================================================================ -->
+        <section id="section-resolution" class="page-section">
+          <div class="page-header">
+            <span class="page-eyebrow">Automated Theorem Proving</span>
+            <h1 class="page-title">CNF &amp; Propositional Resolution Engine</h1>
+            <p class="page-subtitle">
+              Converts propositional formulas into Conjunctive Normal Form (CNF) and runs genuine resolution refutation (<span class="mono">KB ∧ ¬Goal ⊢ □</span>) to prove entailment or demonstrate satisfiability.
+            </p>
+          </div>
+
+          <div class="tab-bar">
+            <button type="button" class="tab-btn active" id="res-tab-policy">Password Policy Proof (KB ∧ ¬SECURE)</button>
+            <button type="button" class="tab-btn" id="res-tab-custom">Custom Knowledge Base Prover</button>
+          </div>
+
+          <div id="res-panel-policy">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span data-icon="gitBranch"></span> Current Session Proposition Vector</div>
+                <button type="button" class="btn btn-outline btn-sm" data-nav-target="analyzer">Change Password in Analyzer</button>
+              </div>
+              <div class="clause-chip-list" id="res-current-props"></div>
+            </div>
+            <div id="res-policy-output"></div>
+          </div>
+
+          <div id="res-panel-custom" style="display:none;">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span data-icon="terminal"></span> Custom Resolution Refutation Workbench</div>
+              </div>
+              <div class="flex-row mb-12">
+                <span class="card-subtitle">Academic Presets:</span>
+                <button type="button" class="btn btn-outline btn-sm" data-res-preset="unsatModusPonens">Unsat: Modus Ponens</button>
+                <button type="button" class="btn btn-outline btn-sm" data-res-preset="unsatPolicyChain">Unsat: Full Policy Proof</button>
+                <button type="button" class="btn btn-outline btn-sm" data-res-preset="satCounterexample">Sat: Non-Entailed Goal</button>
+                <button type="button" class="btn btn-outline btn-sm" data-res-preset="unsatContradiction">Unsat: Chain Contradiction</button>
+              </div>
+              <div class="grid grid-2">
+                <div class="input-group">
+                  <label class="input-label" for="res-premises-input">Knowledge Base Premises (one formula per line)</label>
+                  <textarea id="res-premises-input" class="textarea-input">L AND U
+(L AND U) IMPLIES SECURE</textarea>
+                </div>
+                <div class="input-group">
+                  <label class="input-label" for="res-goal-input">Conclusion / Goal to Prove (negated automatically)</label>
+                  <input type="text" id="res-goal-input" class="text-input mono" value="SECURE" />
+                  <div class="mt-12">
+                    <button type="button" id="res-run-custom-btn" class="btn btn-primary">
+                      <span data-icon="play"></span> Run CNF &amp; Resolution Proof
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="res-custom-output"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             5. LOGIC PLAYGROUND
+             ================================================================ -->
+        <section id="section-playground" class="page-section">
+          <div class="page-header">
+            <span class="page-eyebrow">Interactive Experimentation</span>
+            <h1 class="page-title">Propositional Logic Playground</h1>
+            <p class="page-subtitle">
+              Manually toggle <span class="mono">L, U, D, N, S, P, R</span> between <span class="mono">TRUE</span> and <span class="mono">FALSE</span> to observe live truth-table row shifts, logic gate propagation, and freshly generated resolution proofs.
+            </p>
+          </div>
+
+          <div class="card mb-16">
+            <div class="flex-row" style="justify-content:space-between;">
+              <div class="flex-row">
+                <span class="card-subtitle">Quick Scenarios:</span>
+                <button type="button" class="btn btn-outline btn-sm" data-pg-preset="allValid">All Valid</button>
+                <button type="button" class="btn btn-outline btn-sm" data-pg-preset="predictable">Predictable (P=T)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-pg-preset="repetitive">Repetitive (R=T)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-pg-preset="tooShort">Too Short (L=F)</button>
+                <button type="button" class="btn btn-outline btn-sm" data-pg-preset="allFalse">Worst Case</button>
+              </div>
+              <button type="button" id="pg-reset-btn" class="btn btn-secondary btn-sm">
+                <span data-icon="refresh"></span> Reset Toggles
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-2 mb-16">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span data-icon="sliders"></span> Proposition Switches</div>
+              </div>
+              <div class="cnf-step-list" id="pg-toggles"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span data-icon="cpu"></span> Live Policy Result &amp; Sub-Expression Trace</div>
+              </div>
+              <div id="pg-summary"></div>
+              <div class="table-wrap mt-16">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Step</th>
+                      <th>Operator</th>
+                      <th>Sub-Expression</th>
+                      <th>Value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pg-trace"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-16">
+            <div class="card-header">
+              <div class="card-title"><span data-icon="gitBranch"></span> Playground Gate Flow Diagram</div>
+            </div>
+            <div class="diagram-box" id="pg-diagram"></div>
+          </div>
+
+          <div class="card mb-16">
+            <div class="card-header">
+              <div class="card-title"><span data-icon="terminal"></span> Matching Truth Table Row</div>
+            </div>
+            <div id="pg-truth-row"></div>
+          </div>
+
+          <div id="pg-resolution"></div>
+        </section>
+
+        <!-- ================================================================
+             6. PASSWORD COMPARISON
+             ================================================================ -->
+        <section id="section-comparison" class="page-section">
+          <div class="page-header">
+            <span class="page-eyebrow">Side-by-Side Benchmarking</span>
+            <h1 class="page-title">Local Password Comparison</h1>
+            <p class="page-subtitle">
+              Compare two sample passwords side by side across heuristic strength scores, character classes, failed conditions, and formal propositional verification. Neither password is retained.
+            </p>
+          </div>
+
+          <div class="card mb-16">
+            <div class="grid grid-2">
+              <div class="input-group">
+                <label class="input-label" for="cmp-input-a">Sample Password A</label>
+                <div class="input-wrapper">
+                  <input type="password" id="cmp-input-a" class="text-input has-action" placeholder="Enter Password A..." autocomplete="off" />
+                  <button type="button" id="cmp-toggle-a" class="input-action-btn" aria-label="Show password A"><span data-icon="eye"></span></button>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label class="input-label" for="cmp-input-b">Sample Password B</label>
+                <div class="input-wrapper">
+                  <input type="password" id="cmp-input-b" class="text-input has-action" placeholder="Enter Password B..." autocomplete="off" />
+                  <button type="button" id="cmp-toggle-b" class="input-action-btn" aria-label="Show password B"><span data-icon="eye"></span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-row mt-16">
+              <button type="button" id="cmp-run-btn" class="btn btn-primary"><span data-icon="scale"></span> Compare Locally</button>
+              <button type="button" id="cmp-demo-btn" class="btn btn-outline">Load Sample Pair</button>
+              <button type="button" id="cmp-clear-btn" class="btn btn-danger"><span data-icon="trash"></span> Clear Both</button>
+            </div>
+          </div>
+
+          <div id="cmp-results"></div>
+        </section>
+
+        <!-- ================================================================
+             7. EDUCATIONAL CENTER
+             ================================================================ -->
+        <section id="section-education" class="page-section">
+          <div class="page-header">
+            <span class="page-eyebrow">Computer Science Foundations</span>
+            <h1 class="page-title">Educational Center</h1>
+            <p class="page-subtitle">
+              A student-friendly guide to Propositional Logic, Truth Tables, Conjunctive Normal Form (CNF), and Resolution Refutation as applied in LogicLock Pro.
+            </p>
+          </div>
+
+          <div class="edu-topic-grid">
+            <article class="card">
+              <div class="card-header"><div class="card-title">1. Propositional Logic</div></div>
+              <p class="card-subtitle">
+                Propositional logic (zeroth-order logic) is a formal mathematical system that reasons about declarative statements whose truth values are strictly <span class="mono">TRUE</span> or <span class="mono">FALSE</span>, enabling deterministic verification without ambiguity.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><div class="card-title">2. Atomic Propositions</div></div>
+              <p class="card-subtitle">
+                An atomic proposition is an indivisible boolean variable. LogicLock Pro defines 7 observable password propositions: <span class="mono">L</span> (length ≥ 12), <span class="mono">U</span> (uppercase), <span class="mono">D</span> (lowercase), <span class="mono">N</span> (digit), <span class="mono">S</span> (special char), <span class="mono">P</span> (predictable pattern), and <span class="mono">R</span> (excessive repetition).
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><div class="card-title">3. Logical Operators</div></div>
+              <p class="card-subtitle">Compound expressions combine atoms using five core connectives:</p>
+              <div class="table-wrap mt-12">
+                <table class="data-table">
+                  <thead><tr><th>Operator</th><th>Symbol</th><th>Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><td>Negation (NOT)</td><td class="mono">¬A</td><td>TRUE when A is FALSE</td></tr>
+                    <tr><td>Conjunction (AND)</td><td class="mono">A ∧ B</td><td>TRUE only if both A and B are TRUE</td></tr>
+                    <tr><td>Disjunction (OR)</td><td class="mono">A ∨ B</td><td>TRUE if at least one of A or B is TRUE</td></tr>
+                    <tr><td>Implication (IMPLIES)</td><td class="mono">A → B</td><td>FALSE only when A is TRUE and B is FALSE</td></tr>
+                    <tr><td>Biconditional (IFF)</td><td class="mono">A ↔ B</td><td>TRUE when A and B share the same truth value</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><div class="card-title">4. Truth Tables</div></div>
+              <p class="card-subtitle">
+                A truth table enumerates all <span class="mono">2ⁿ</span> combinations of truth assignments for <span class="mono">n</span> propositions. For LogicLock Pro's 7 password propositions, there are <span class="mono">2⁷ = 128</span> rows — and only the single row <span class="mono">(T, T, T, T, T, F, F)</span> yields <span class="mono">SECURE = TRUE</span>.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><div class="card-title">5. Conjunctive Normal Form (CNF)</div></div>
+              <p class="card-subtitle">
+                CNF is a conjunction (AND) of clauses, where each clause is a disjunction (OR) of literals. Try converting any expression live:
+              </p>
+              <div class="flex-row mt-12">
+                <input type="text" id="edu-cnf-input" class="text-input mono" value="(A AND B) IMPLIES C" style="flex:1;" />
+                <button type="button" id="edu-cnf-btn" class="btn btn-primary btn-sm">Convert to CNF</button>
+              </div>
+              <div id="edu-cnf-output" class="mt-12"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><div class="card-title">6. The Resolution Rule</div></div>
+              <p class="card-subtitle">
+                Given two clauses containing complementary literals <span class="mono">X</span> and <span class="mono">¬X</span>, resolution cancels them and merges remaining literals:
+              </p>
+              <div class="edu-formula-pill">(A ∨ X)  and  (B ∨ ¬X)  ⊢  (A ∨ B)</div>
+              <div class="mt-12">
+                <button type="button" id="edu-res-demo-btn" class="btn btn-secondary btn-sm">Run Modus Ponens Example</button>
+              </div>
+              <div id="edu-res-demo-output" class="mt-12"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><div class="card-title">7. Resolution Refutation</div></div>
+              <p class="card-subtitle">
+                To prove <span class="mono">KB ⊨ Goal</span>, we assert the negated goal <span class="mono">KB ∧ ¬Goal</span> and apply resolution until deriving the empty clause <span class="mono">□</span> (contradiction). Deriving <span class="mono">□</span> proves <span class="mono">KB ∧ ¬Goal</span> is unsatisfiable, so <span class="mono">Goal</span> must hold.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><div class="card-title">8. Practical Role in LogicLock Pro</div></div>
+              <p class="card-subtitle">
+                Instead of merely saying "Score: 45/100", LogicLock Pro turns password observations into unit clauses in a Knowledge Base, proves whether <span class="mono">SECURE</span> follows, or derives a formal refutation identifying the exact violated policy condition.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             8. ABOUT PROJECT
+             ================================================================ -->
+        <section id="section-about" class="page-section">
+          <div class="page-header">
+            <span class="page-eyebrow">Academic Documentation</span>
+            <h1 class="page-title">About LogicLock Pro</h1>
+            <p class="page-subtitle">
+              Explainable Password Security Verification System Using Propositional Logic and Resolution.
+            </p>
+          </div>
+
+          <div class="grid grid-2 mb-16">
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span data-icon="shieldCheck"></span> Why Explainable Verification?</div></div>
+              <p class="card-subtitle">
+                Conventional password meters rely on opaque heuristic scores without mathematical justification. LogicLock Pro separates heuristic scoring from formal logic: every password property becomes a propositional variable, evaluated against a formal security policy and verified via genuine CNF transformation and propositional resolution.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title"><span data-icon="lock"></span> Security &amp; Privacy Commitments</div></div>
+              <ul class="rec-list">
+                <li class="rec-item"><span data-icon="check"></span><span>100% client-side execution using HTML5, CSS3, and ES6+ JavaScript.</span></li>
+                <li class="rec-item"><span data-icon="check"></span><span>Zero backend servers, zero databases, zero API keys, and zero password transmission.</span></li>
+                <li class="rec-item"><span data-icon="check"></span><span>No localStorage, sessionStorage, cookies, URL logging, or console output of passwords.</span></li>
+                <li class="rec-item"><span data-icon="alertTriangle"></span><span>Honest Limitation: Does not query external breach databases and cannot guarantee absolute immunity against targeted or leaked-credential attacks.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title"><span data-icon="cpu"></span> Modular Architecture</div></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Module</th><th>Responsibility</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">js/passwordAnalyzer.js</td><td>In-memory character, sequence, keyboard-walk, dictionary &amp; repetition analysis + transparent scoring</td></tr>
+                  <tr><td class="mono">js/propositionalLogic.js</td><td>Recursive-descent AST parser, evaluator, sub-expression tracer &amp; policy engine</td></tr>
+                  <tr><td class="mono">js/truthTable.js</td><td>Dynamic 2ⁿ truth table generator and tautology/satisfiability classifier</td></tr>
+                  <tr><td class="mono">js/cnfConverter.js</td><td>Biconditional/implication elimination, De Morgan NNF, OR-over-AND distribution &amp; clause normalization</td></tr>
+                  <tr><td class="mono">js/resolutionEngine.js</td><td>Unit-preference propositional resolution refutation prover &amp; minimal proof path extractor</td></tr>
+                  <tr><td class="mono">js/playground.js &amp; js/comparison.js</td><td>Interactive L–R proposition toggles and local side-by-side password benchmarking</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts loaded in dependency order (works over both file:// and HTTP/GitHub Pages) -->
+  <script src="./js/icons.js"></script>
+  <script src="./js/propositionalLogic.js"></script>
+  <script src="./js/truthTable.js"></script>
+  <script src="./js/cnfConverter.js"></script>
+  <script src="./js/resolutionEngine.js"></script>
+  <script src="./js/passwordAnalyzer.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/uiHelpers.js"></script>
+  <script src="./js/playground.js"></script>
+  <script src="./js/comparison.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
